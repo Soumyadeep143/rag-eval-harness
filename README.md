@@ -185,11 +185,15 @@ export RAG_EVAL_JUDGE_BASE_URL=http://127.0.0.1:11434/v1
 export RAG_EVAL_JUDGE_MODEL=llama3.1:8b
 ```
 
-Answers are cached in `results/judge_cache.json` by prompt hash, so a rerun is free.
-Without a key the harness prints one line saying the LLM path was skipped and
-continues with the deterministic scorer. **No LLM-judged numbers are reported in
-this repo**, because no key was available where it was built. Do not read the
-tables above as LLM-judge results.
+Answers are cached by prompt hash, so a rerun is free. Without a key the harness
+prints one line saying the LLM path was skipped and continues with the
+deterministic scorer.
+
+**No LLM-judged numbers are reported in this repo**, because no provider key was
+available where it was built. Do not read the tables above as LLM-judge results. The
+code path itself was exercised end to end against a local OpenAI-compatible stub
+server: the POST, the JSON parsing, the per-claim verdicts, the aggregation and the
+cache all work. The Groq endpoint was never called.
 
 ## Limits of the method
 

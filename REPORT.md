@@ -94,9 +94,10 @@ That is a property of this corpus size, not a general finding.
   is a sanity check, not validation on unseen data.
 - **One labeller, one corpus, one domain.** No inter-annotator agreement, no second
   document set, no adversarial questions.
-- **The LLM judge path is untested here.** It exists, it caches, it falls back without
-  a key, and no key was available when this was built, so no LLM-judged numbers are
-  reported.
+- **The LLM judge was only run against a stub.** The request, parsing, aggregation and
+  cache were verified against a local OpenAI-compatible stub server, but no real
+  provider was called, so there are no LLM-judged numbers here and no evidence about
+  how a real judge would score these claims.
 
 ## Next
 
