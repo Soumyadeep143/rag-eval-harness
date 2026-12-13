@@ -1,0 +1,10 @@
+# rag_eval runs on the Python 3.10+ standard library alone.
+# There is nothing to install for the harness, the gold set, the probes,
+# the comparison run or the report.
+#
+# The optional LLM judge speaks the OpenAI chat-completions shape over urllib,
+# so it needs no SDK either. Set one of these if you want to use it:
+#   GROQ_API_KEY                  free tier at https://console.groq.com
+#   RAG_EVAL_JUDGE_API_KEY        any OpenAI-compatible endpoint, plus
+#   RAG_EVAL_JUDGE_BASE_URL       e.g. http://127.0.0.1:11434/v1 for local Ollama
+#   RAG_EVAL_JUDGE_MODEL          e.g. llama-3.3-70b-versatile

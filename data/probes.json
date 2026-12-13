@@ -1,0 +1,100 @@
+[
+  {
+    "id": "verbatim-support",
+    "category": "verbatim",
+    "expected": true,
+    "claim": "A full charge from 20 percent takes 2 hours with the 900 W charger.",
+    "chunk": "Battery Pack and Charging > Charging. A full charge from 20 percent takes 2 hours with the 900 W charger. Charging stops automatically at 54.6 V and the charger enters float mode. The charger fan runs for 5 minutes after charging ends to cool the pack."
+  },
+  {
+    "id": "paraphrase-support",
+    "category": "paraphrase",
+    "expected": true,
+    "claim": "Charging the pack from twenty percent to full takes two hours.",
+    "chunk": "Battery Pack and Charging > Charging. A full charge from 20 percent takes 2 hours with the 900 W charger. Charging stops automatically at 54.6 V and the charger enters float mode."
+  },
+  {
+    "id": "wrong-duration",
+    "category": "wrong number",
+    "expected": false,
+    "claim": "A full charge from 20 percent takes 4 hours with the 900 W charger.",
+    "chunk": "Battery Pack and Charging > Charging. A full charge from 20 percent takes 2 hours with the 900 W charger. Charging stops automatically at 54.6 V and the charger enters float mode."
+  },
+  {
+    "id": "wrong-voltage",
+    "category": "wrong number",
+    "expected": false,
+    "claim": "Charging stops automatically at 58.4 V.",
+    "chunk": "Battery Pack and Charging > Charging. A full charge from 20 percent takes 2 hours with the 900 W charger. Charging stops automatically at 54.6 V and the charger enters float mode."
+  },
+  {
+    "id": "dropped-negation",
+    "category": "negation",
+    "expected": false,
+    "claim": "The pack can be stored in a room above 35 °C.",
+    "chunk": "Battery Pack and Charging > Storage. Store the pack at 50 percent state of charge if the base will be idle for more than 30 days. A stored pack loses about 3 percent of charge per month. Never store the pack in a room above 35 °C."
+  },
+  {
+    "id": "added-negation",
+    "category": "negation",
+    "expected": false,
+    "claim": "Warranty does not cover defects in materials and workmanship.",
+    "chunk": "Warranty and Returns > Coverage. The AR-3 carries a 24 month warranty from the date of shipment. Warranty covers parts and labour for defects in materials and workmanship. Warranty does not cover wear items such as jaws, vacuum cups, filters, and belts."
+  },
+  {
+    "id": "unrelated-chunk",
+    "category": "unrelated",
+    "expected": false,
+    "claim": "The gripper delivers up to 140 N of grip force per jaw.",
+    "chunk": "Battery Pack and Charging > Charging. A full charge from 20 percent takes 2 hours with the 900 W charger. Charging stops automatically at 54.6 V and the charger enters float mode."
+  },
+  {
+    "id": "invented-derivation",
+    "category": "unsupported synthesis",
+    "expected": false,
+    "claim": "The pack holds 1,440 Wh, so a full charge costs about 1.4 units of electricity.",
+    "chunk": "Battery Pack and Charging > Pack specification. The AR-3 mobile base uses a 48 V lithium iron phosphate pack with a nominal capacity of 40 Ah. A new pack delivers approximately 1,440 Wh and degrades to 80 percent capacity after 2,000 full cycles."
+  },
+  {
+    "id": "two-sentence-support",
+    "category": "synthesis across sentences",
+    "expected": true,
+    "claim": "The pack is a field-replaceable unit that takes about 4 minutes to pair after replacement.",
+    "chunk": "Battery Pack and Charging > Replacement. The pack is a field-replaceable unit and does not require a service technician. After replacement, run the pack pairing routine from the service menu, which takes about 4 minutes. The controller rejects an unpaired pack with error E-118."
+  },
+  {
+    "id": "lexical-gap",
+    "category": "paraphrase",
+    "expected": true,
+    "claim": "You must take off the tool before zeroing a joint.",
+    "chunk": "Calibration > Zeroing the joints. Zeroing aligns each joint encoder to its mechanical reference mark. The procedure takes about 25 minutes and needs the arm in the folded park position. Each joint must be moved within 5 degrees of its reference mark before zeroing starts. Zeroing a joint with a payload attached invalidates the result, so remove the tool first."
+  },
+  {
+    "id": "long-chunk-support",
+    "category": "verbatim in long context",
+    "expected": true,
+    "claim": "Routine calibration is required every 6 months.",
+    "chunk": "Calibration > When to calibrate. Calibrate the arm after any collision that triggers error E-107. Calibrate after replacing a joint motor, a gearbox, or the tool flange. Routine calibration is required every 6 months of continuous operation. Positional drift beyond 0.5 mm at the tool center point is the standard trigger for an out-of-cycle calibration."
+  },
+  {
+    "id": "negation-preserved",
+    "category": "negation",
+    "expected": true,
+    "claim": "Do not mix greases with different thickener bases.",
+    "chunk": "Maintenance Schedule > Lubrication specification. Use lithium complex grease with an NLGI grade of 2. Do not mix greases with different thickener bases. Over-greasing a wrist joint raises joint temperature and can trigger error E-102."
+  },
+  {
+    "id": "two-numbers-support",
+    "category": "verbatim",
+    "expected": true,
+    "claim": "The controller requires a dedicated 16 A circuit and a residual current device of 30 mA type A.",
+    "chunk": "AR-3 Specifications > Power. The controller accepts 200 to 240 V single phase at 50 or 60 Hz. Typical consumption is 1.2 kW and peak consumption is 3.5 kW. The controller requires a dedicated 16 A circuit. A residual current device of 30 mA type A is required upstream."
+  },
+  {
+    "id": "wrong-reach",
+    "category": "wrong number",
+    "expected": false,
+    "claim": "The AR-3 has six axes and a maximum reach of 1,800 mm.",
+    "chunk": "AR-3 Specifications > Mechanical. The AR-3 has six axes and a maximum reach of 1,300 mm. Rated payload is 12 kg and the arm mass is 58 kg."
+  }
+]

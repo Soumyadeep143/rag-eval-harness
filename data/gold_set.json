@@ -1,0 +1,449 @@
+{
+  "description": "Hand-labelled gold set for the AR-3 service corpus. Each question was written by hand, then the supporting sentences were labelled by reading the corpus inventory and checking every gold sentence actually states the fact. must_mention lists phrases a complete answer has to contain; gold-check verifies that every phrase is present in the gold sentences.",
+  "labelled_by": "human, against data/corpus (188 sentences)",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What is the expected life of the battery pack and what happens to its capacity over time?",
+      "gold_sentences": [
+        "battery#s2",
+        "battery#s20"
+      ],
+      "must_mention": [
+        "2,000 cycles",
+        "80 percent"
+      ],
+      "reference_answer": "The pack is expected to last 5 years or 2,000 cycles, whichever comes first, and it degrades to 80 percent capacity after 2,000 full cycles."
+    },
+    {
+      "id": "q02",
+      "question": "How long does a full charge take and at what voltage does charging stop?",
+      "gold_sentences": [
+        "battery#s5",
+        "battery#s6"
+      ],
+      "must_mention": [
+        "2 hours",
+        "54.6 V"
+      ],
+      "reference_answer": "A full charge from 20 percent takes 2 hours with the 900 W charger, and charging stops automatically at 54.6 V."
+    },
+    {
+      "id": "q03",
+      "question": "Can the pack be charged at minus 5 degrees Celsius?",
+      "gold_sentences": [
+        "battery#s9",
+        "battery#s12"
+      ],
+      "must_mention": [
+        "0 °C",
+        "refuses to charge"
+      ],
+      "reference_answer": "No. Charging is only allowed between 5 °C and 40 °C, and below 0 °C the base refuses to charge and shows warning W-204."
+    },
+    {
+      "id": "q04",
+      "question": "What must I do before touching the DC bus bars after isolating the controller?",
+      "gold_sentences": [
+        "safety#s15",
+        "safety#s16",
+        "safety#s17"
+      ],
+      "must_mention": [
+        "90 seconds",
+        "bus bars"
+      ],
+      "reference_answer": "Isolate at the wall breaker, wait 90 seconds because the DC bus holds charge that long, then verify absence of voltage at the power module test points before touching the bus bars."
+    },
+    {
+      "id": "q05",
+      "question": "How fast may I move the arm in manual guidance and when is manual guidance disabled?",
+      "gold_sentences": [
+        "safety#s19",
+        "safety#s21"
+      ],
+      "must_mention": [
+        "250 mm/s",
+        "12 kg"
+      ],
+      "reference_answer": "Manual guidance is limited to 250 mm/s and is disabled whenever the payload exceeds 12 kg."
+    },
+    {
+      "id": "q06",
+      "question": "Which error code means the battery pack is not paired with the controller, and how is it fixed?",
+      "gold_sentences": [
+        "battery#s19",
+        "error-codes#s9"
+      ],
+      "must_mention": [
+        "E-118",
+        "pairing routine"
+      ],
+      "reference_answer": "E-118. Run the pack pairing routine from the service menu."
+    },
+    {
+      "id": "q07",
+      "question": "What is error E-102 and what should the operator do about it?",
+      "gold_sentences": [
+        "error-codes#s2"
+      ],
+      "must_mention": [
+        "75 °C",
+        "15 minutes"
+      ],
+      "reference_answer": "E-102 is drive overtemperature above 75 °C; let the joint cool for 15 minutes before resetting."
+    },
+    {
+      "id": "q08",
+      "question": "What does error E-130 mean?",
+      "gold_sentences": [
+        "error-codes#s13",
+        "network#s9"
+      ],
+      "must_mention": [
+        "cycle time",
+        "4 ms"
+      ],
+      "reference_answer": "E-130 means the fieldbus cycle time exceeded 4 ms for more than 10 consecutive cycles, usually caused by network jitter above 1 ms."
+    },
+    {
+      "id": "q09",
+      "question": "How often is routine calibration required and what positional drift triggers an out-of-cycle calibration?",
+      "gold_sentences": [
+        "calibration#s3",
+        "calibration#s4"
+      ],
+      "must_mention": [
+        "6 months",
+        "0.5 mm"
+      ],
+      "reference_answer": "Routine calibration is required every 6 months of continuous operation, and drift beyond 0.5 mm at the tool center point triggers an out-of-cycle calibration."
+    },
+    {
+      "id": "q10",
+      "question": "What must I do before zeroing a joint that has a tool attached?",
+      "gold_sentences": [
+        "calibration#s8"
+      ],
+      "must_mention": [
+        "remove the tool"
+      ],
+      "reference_answer": "Remove the tool first: zeroing a joint with a payload attached invalidates the result."
+    },
+    {
+      "id": "q11",
+      "question": "What residual error does the four-point tool center point routine accept?",
+      "gold_sentences": [
+        "calibration#s10",
+        "calibration#s11"
+      ],
+      "must_mention": [
+        "0.8 mm"
+      ],
+      "reference_answer": "It accepts the result only below 0.8 mm; between 0.8 mm and 2 mm it warns and lets the operator accept with a comment."
+    },
+    {
+      "id": "q12",
+      "question": "How accurate does the payload mass and center of gravity need to be for payload calibration?",
+      "gold_sentences": [
+        "calibration#s14"
+      ],
+      "must_mention": [
+        "0.5 kg",
+        "10 mm"
+      ],
+      "reference_answer": "Payload mass to within 0.5 kg and the center of gravity to within 10 mm."
+    },
+    {
+      "id": "q13",
+      "question": "What is the rated payload at 200 mm from the flange?",
+      "gold_sentences": [
+        "end-effector#s12"
+      ],
+      "must_mention": [
+        "8 kg"
+      ],
+      "reference_answer": "8 kg at 200 mm from the flange, against 12 kg at the flange."
+    },
+    {
+      "id": "q14",
+      "question": "What grip force does the electric gripper deliver and what is the jaw stroke?",
+      "gold_sentences": [
+        "end-effector#s5",
+        "end-effector#s7"
+      ],
+      "must_mention": [
+        "140 N",
+        "40 mm"
+      ],
+      "reference_answer": "Up to 140 N of grip force per jaw, with a 40 mm total jaw stroke."
+    },
+    {
+      "id": "q15",
+      "question": "What vacuum level during a pick indicates a leaking cup?",
+      "gold_sentences": [
+        "end-effector#s10"
+      ],
+      "must_mention": [
+        "55 kPa"
+      ],
+      "reference_answer": "A vacuum level below minus 55 kPa during a pick indicates a leaking cup or a porous part."
+    },
+    {
+      "id": "q16",
+      "question": "How long does a firmware update take and what connection does it need?",
+      "gold_sentences": [
+        "firmware#s1",
+        "firmware#s2"
+      ],
+      "must_mention": [
+        "12 to 18 minutes",
+        "Ethernet"
+      ],
+      "reference_answer": "12 to 18 minutes, over Ethernet, because the update cannot run over Wi-Fi."
+    },
+    {
+      "id": "q17",
+      "question": "How long is firmware rollback available after an update?",
+      "gold_sentences": [
+        "firmware#s11"
+      ],
+      "must_mention": [
+        "30 days"
+      ],
+      "reference_answer": "For 30 days, and it is blocked once a newer safety configuration has been loaded."
+    },
+    {
+      "id": "q18",
+      "question": "What should I do if a firmware update fails and the controller stays in recovery mode?",
+      "gold_sentences": [
+        "firmware#s17",
+        "firmware#s18",
+        "firmware#s19"
+      ],
+      "must_mention": [
+        "recovery mode",
+        "log export"
+      ],
+      "reference_answer": "Re-run the install from the same USB stick once, and if recovery mode persists contact support with the log export and the package checksum."
+    },
+    {
+      "id": "q19",
+      "question": "What grease goes on the wrist joints and how much per joint?",
+      "gold_sentences": [
+        "maintenance#s7",
+        "maintenance#s14",
+        "maintenance#s19"
+      ],
+      "must_mention": [
+        "lithium complex",
+        "2 g"
+      ],
+      "reference_answer": "Lithium complex grease, NLGI grade 2, 2 g per wrist joint per month."
+    },
+    {
+      "id": "q20",
+      "question": "Which TCP ports does the controller use for remote monitoring and for the teach pendant?",
+      "gold_sentences": [
+        "network#s4",
+        "network#s5"
+      ],
+      "must_mention": [
+        "8443",
+        "9000"
+      ],
+      "reference_answer": "TCP 8443 for remote monitoring and TCP 9000 for the teach pendant."
+    },
+    {
+      "id": "q21",
+      "question": "What fieldbus cycle time does the controller need?",
+      "gold_sentences": [
+        "network#s8"
+      ],
+      "must_mention": [
+        "4 ms"
+      ],
+      "reference_answer": "A cycle time of 4 ms or faster."
+    },
+    {
+      "id": "q22",
+      "question": "What are the operating and storage temperature ranges for the arm?",
+      "gold_sentences": [
+        "specs#s5",
+        "specs#s6"
+      ],
+      "must_mention": [
+        "45 °C",
+        "60 °C"
+      ],
+      "reference_answer": "Operating 5 °C to 45 °C, storage minus 20 °C to 60 °C."
+    },
+    {
+      "id": "q23",
+      "question": "What ingress protection ratings does the system have?",
+      "gold_sentences": [
+        "specs#s8"
+      ],
+      "must_mention": [
+        "IP54",
+        "IP20"
+      ],
+      "reference_answer": "IP54 for the arm and IP20 for the controller."
+    },
+    {
+      "id": "q24",
+      "question": "What electrical supply and protective device does the controller need?",
+      "gold_sentences": [
+        "specs#s10",
+        "specs#s12",
+        "specs#s13"
+      ],
+      "must_mention": [
+        "240 V",
+        "16 A",
+        "30 mA"
+      ],
+      "reference_answer": "200 to 240 V single phase at 50 or 60 Hz on a dedicated 16 A circuit, with a 30 mA type A residual current device upstream."
+    },
+    {
+      "id": "q25",
+      "question": "How long is the warranty on the arm and what does it not cover?",
+      "gold_sentences": [
+        "warranty#s1",
+        "warranty#s4"
+      ],
+      "must_mention": [
+        "24 month",
+        "wear items"
+      ],
+      "reference_answer": "24 months from shipment, and it does not cover wear items such as jaws, vacuum cups, filters and belts."
+    },
+    {
+      "id": "q26",
+      "question": "How quickly are warranty claims acknowledged and when does a replacement ship with a support contract?",
+      "gold_sentences": [
+        "warranty#s10",
+        "warranty#s11"
+      ],
+      "must_mention": [
+        "2 business days",
+        "5 business days"
+      ],
+      "reference_answer": "Claims are acknowledged within 2 business days and a replacement ships within 5 business days of approval with an active support contract."
+    },
+    {
+      "id": "q27",
+      "question": "What voids the gearbox warranty?",
+      "gold_sentences": [
+        "end-effector#s14",
+        "warranty#s7"
+      ],
+      "must_mention": [
+        "rated payload"
+      ],
+      "reference_answer": "Operation above the rated payload, including continuous operation above it, voids the gearbox warranty."
+    },
+    {
+      "id": "q28",
+      "question": "What is the maximum reach and the repeatability of the arm?",
+      "gold_sentences": [
+        "specs#s1",
+        "specs#s3"
+      ],
+      "must_mention": [
+        "1,300 mm",
+        "0.05 mm"
+      ],
+      "reference_answer": "1,300 mm reach and plus or minus 0.05 mm repeatability at the tool center point."
+    },
+    {
+      "id": "q29",
+      "question": "How long does commissioning take for a single cell and what does the first boot self test do?",
+      "gold_sentences": [
+        "installation#s10",
+        "installation#s11",
+        "installation#s16"
+      ],
+      "must_mention": [
+        "6 hours",
+        "3 minutes"
+      ],
+      "reference_answer": "Commissioning typically takes 6 hours for a single cell; the first boot self test takes about 3 minutes and reports the serial numbers of the controller, arm and pack."
+    },
+    {
+      "id": "q30",
+      "question": "What must be removed before powering the controller after unpacking, and why?",
+      "gold_sentences": [
+        "installation#s6",
+        "installation#s7"
+      ],
+      "must_mention": [
+        "transport brackets",
+        "brakes"
+      ],
+      "reference_answer": "Both transport brackets on axis 2, because the brakes will not release while they are fitted."
+    },
+    {
+      "id": "q31",
+      "question": "What is the maximum tracked conveyor speed and what happens above 0.8 m/s?",
+      "gold_sentences": [
+        "conveyor#s5",
+        "conveyor#s6"
+      ],
+      "must_mention": [
+        "1.2 m/s",
+        "300 mm"
+      ],
+      "reference_answer": "Maximum tracked speed is 1.2 m/s, and above 0.8 m/s the look-ahead window is reduced to 300 mm."
+    },
+    {
+      "id": "q32",
+      "question": "What vision calibration residual is needed for a pick and place task?",
+      "gold_sentences": [
+        "vision#s9"
+      ],
+      "must_mention": [
+        "0.3 pixels"
+      ],
+      "reference_answer": "Below 0.3 pixels."
+    },
+    {
+      "id": "q33",
+      "question": "Which standard is the robot certified to and what performance level do the safety functions have?",
+      "gold_sentences": [
+        "certification#s1",
+        "certification#s2"
+      ],
+      "must_mention": [
+        "ISO 10218-1",
+        "PL d"
+      ],
+      "reference_answer": "ISO 10218-1 for the robot (ISO 10218-2 for the cell), with safety functions rated PL d, category 3 under ISO 13849-1."
+    },
+    {
+      "id": "q34",
+      "question": "How quickly do standard spares ship and how quickly do motors and gearboxes ship?",
+      "gold_sentences": [
+        "spare-parts#s9",
+        "spare-parts#s10"
+      ],
+      "must_mention": [
+        "5 business days",
+        "15 business days"
+      ],
+      "reference_answer": "Standard spares ship in 5 business days; motors and gearboxes ship in 15 business days because they are built to order."
+    },
+    {
+      "id": "q35",
+      "question": "What does TCP mean in this manual?",
+      "gold_sentences": [
+        "glossary#s8"
+      ],
+      "must_mention": [
+        "tool center point",
+        "transmission control protocol"
+      ],
+      "reference_answer": "Tool center point in the calibration chapters and transmission control protocol in the network chapter."
+    }
+  ]
+}
