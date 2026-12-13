@@ -3,7 +3,7 @@
 [![tests](https://img.shields.io/badge/tests-29%20passing-brightgreen)](tests)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![stdlib only](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen)](requirements.txt)
-[![license](https://img.shields.io/badge/license-pending-lightgrey)](#license)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 A dependency-free harness that scores RAG answers for faithfulness and citation
 accuracy, then uses those scores to compare chunking strategies on the same corpus.
@@ -249,6 +249,4 @@ These are real and they bound what the numbers mean.
 
 ## License
 
-No license has been chosen yet, so this repository deliberately has no LICENSE file
-while that decision is pending. Until one is added, default copyright applies: all
-rights reserved.
+MIT. See [LICENSE](LICENSE).
