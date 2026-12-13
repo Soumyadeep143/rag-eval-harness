@@ -73,7 +73,7 @@ def answer_from_hits(
 
     parts: list[str] = []
     claims: list[dict] = []
-    for sid, (_, rank, idx, text) in chosen:
+    for sid, (_, rank, _idx, text) in chosen:
         cite = 1 if policy == "top1" else rank
         parts.append(f"{text.rstrip()} [{cite}]")
         claims.append({"sid": sid, "text": text, "citation": cite, "chunk_rank": rank})

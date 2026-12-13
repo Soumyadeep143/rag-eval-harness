@@ -22,7 +22,6 @@ import os
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Optional
 
 from .scoring import Support, assess_support
 
@@ -51,7 +50,7 @@ class LLMJudge:
         api_key: str,
         base_url: str = "https://api.groq.com/openai/v1",
         model: str = "llama-3.3-70b-versatile",
-        cache_path: Optional[Path] = None,
+        cache_path: Path | None = None,
         timeout: int = 45,
     ):
         self.api_key = api_key
@@ -69,7 +68,7 @@ class LLMJudge:
                 self.cache = {}
 
     def _key(self, claim: str, chunk_text: str) -> str:
-        raw = f"{self.model}\n{claim}\n{chunk_text}".encode("utf-8")
+        raw = f"{self.model}\n{claim}\n{chunk_text}".encode()
         return hashlib.sha256(raw).hexdigest()
 
     def _ask(self, claim: str, chunk_text: str) -> dict:
@@ -129,7 +128,7 @@ def _parse_json(text: str) -> dict:
     return json.loads(text[start : end + 1])
 
 
-def make_judge(kind: str = "auto", cache_path: Optional[Path] = None):
+def make_judge(kind: str = "auto", cache_path: Path | None = None):
     """Return (judge, note). Never raises on a missing key: it falls back."""
     if kind == "heuristic":
         return HeuristicJudge(), "judge=heuristic (deterministic, offline)"

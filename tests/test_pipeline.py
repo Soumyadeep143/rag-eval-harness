@@ -1,12 +1,11 @@
 import unittest
 
 from rag_eval.chunking import chunk_corpus
-from rag_eval.corpus import load_corpus, sentence_index
+from rag_eval.corpus import GOLD_PATH, load_corpus, sentence_index
 from rag_eval.judge import make_judge
 from rag_eval.report import table
 from rag_eval.retrieve import BM25Index
 from rag_eval.runner import load_questions, run_config, validate_gold
-from rag_eval.corpus import GOLD_PATH
 
 
 class TestRetrieval(unittest.TestCase):

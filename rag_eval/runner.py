@@ -4,12 +4,10 @@ from __future__ import annotations
 
 import json
 import random
-from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 
 from .chunking import DESCRIPTIONS, chunk_corpus
-from .corpus import Document, Sentence, load_corpus, sentence_index
+from .corpus import Document, Sentence, sentence_index
 from .generate import answer_from_hits
 from .retrieve import BM25Index
 from .scoring import DEFAULT_COVERAGE_THRESHOLD, SupportFn, score_record
@@ -76,7 +74,7 @@ def run_config(
     policy: str = "top1",
     max_claims: int = 3,
     threshold: float = DEFAULT_COVERAGE_THRESHOLD,
-    support_fn: Optional[SupportFn] = None,
+    support_fn: SupportFn | None = None,
 ) -> dict:
     chunks = chunk_corpus(docs, strategy)
     index = BM25Index(chunks)

@@ -16,11 +16,11 @@ are where retrieval-augmented answers usually go wrong.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, Optional
 
 from .corpus import split_sentences
-from .text import content_tokens, negation_tokens, number_tokens, tokens
+from .text import content_tokens, negation_tokens, number_tokens
 
 DEFAULT_COVERAGE_THRESHOLD = 0.70
 
@@ -52,7 +52,7 @@ class ClaimScore:
 @dataclass
 class RecordScore:
     faithfulness: float
-    citation_accuracy: Optional[float]
+    citation_accuracy: float | None
     citation_coverage: float
     claims: list[ClaimScore]
     notes: list[str]
@@ -159,7 +159,7 @@ def split_answer(answer: str) -> list[Claim]:
     return claims
 
 
-def _best_sentence(claim_tokens: set[str], chunk_text: str) -> Optional[str]:
+def _best_sentence(claim_tokens: set[str], chunk_text: str) -> str | None:
     best = None
     best_ratio = 0.0
     for sent in split_sentences(chunk_text):

@@ -112,7 +112,9 @@ def section_aware(doc: Document, max_tokens: int = 180) -> list[Chunk]:
         buf: list[Sentence] = []
         size = len(breadcrumb.split())
 
-        def emit(group: list[Sentence]) -> None:
+        def emit(
+            group: list[Sentence], crumb: str = breadcrumb, sect: str = heading
+        ) -> None:
             nonlocal idx
             if not group:
                 return
@@ -120,10 +122,10 @@ def section_aware(doc: Document, max_tokens: int = 180) -> list[Chunk]:
                 Chunk(
                     chunk_id=f"{doc.doc_id}:sect:{idx:03d}",
                     doc_id=doc.doc_id,
-                    text=breadcrumb + " " + " ".join(s.text for s in group),
+                    text=crumb + " " + " ".join(s.text for s in group),
                     sentence_ids=tuple(s.sid for s in group),
                     strategy="section",
-                    section=heading,
+                    section=sect,
                 )
             )
             idx += 1

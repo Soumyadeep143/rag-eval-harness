@@ -1,0 +1,10 @@
+.git
+.github
+__pycache__
+*.py[cod]
+.venv
+venv
+.env
+results/answers_*.jsonl
+results/judge_cache.json
+results/scored.jsonl

@@ -9,3 +9,5 @@ results/answers_*.jsonl
 # LLM judge cache (machine-local, holds API responses)
 results/judge_cache.json
 results/scored.jsonl
+.env
+.ruff_cache/
