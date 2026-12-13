@@ -253,9 +253,7 @@ def score_record(
             if 1 <= cite <= len(chunks):
                 supports.append(support_fn(claim.text, chunks[cite - 1]))
             else:
-                supports.append(
-                    Support(False, 0.0, [f"citation [{cite}] has no matching chunk"])
-                )
+                supports.append(Support(False, 0.0, [f"citation [{cite}] has no matching chunk"]))
         if not supports:
             claim_scores.append(
                 ClaimScore(claim.text, claim.citations, False, 0.0, ["claim has no citation"])

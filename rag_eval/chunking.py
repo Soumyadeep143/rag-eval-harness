@@ -6,6 +6,7 @@ what lets the harness line a chunk up against the gold sentence labels later.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .corpus import Document, Sentence
@@ -112,9 +113,7 @@ def section_aware(doc: Document, max_tokens: int = 180) -> list[Chunk]:
         buf: list[Sentence] = []
         size = len(breadcrumb.split())
 
-        def emit(
-            group: list[Sentence], crumb: str = breadcrumb, sect: str = heading
-        ) -> None:
+        def emit(group: list[Sentence], crumb: str = breadcrumb, sect: str = heading) -> None:
             nonlocal idx
             if not group:
                 return
@@ -141,7 +140,9 @@ def section_aware(doc: Document, max_tokens: int = 180) -> list[Chunk]:
     return chunks
 
 
-CHUNKERS = {
+Chunker = Callable[..., list[Chunk]]
+
+CHUNKERS: dict[str, Chunker] = {
     "fixed": fixed_window,
     "sentence": sentence_window,
     "section": section_aware,
@@ -156,11 +157,9 @@ DESCRIPTIONS = {
 
 def chunk_corpus(docs: dict[str, Document], strategy: str) -> list[Chunk]:
     try:
-        chunker = CHUNKERS[strategy]
+        chunker: Chunker = CHUNKERS[strategy]
     except KeyError:
-        raise ValueError(
-            f"unknown strategy {strategy!r}; choose from {sorted(CHUNKERS)}"
-        ) from None
+        raise ValueError(f"unknown strategy {strategy!r}; choose from {sorted(CHUNKERS)}") from None
     chunks: list[Chunk] = []
     for doc_id in sorted(docs):
         chunks.extend(chunker(docs[doc_id]))

@@ -30,13 +30,11 @@ def split_sentences(text: str) -> list[str]:
     protected = text
     for ab in _ABBREV:
         protected = protected.replace(ab, ab.replace(".", _DOT))
-    protected = re.sub(
-        r"(\d)\.(\d)", lambda m: m.group(1) + _DOT + m.group(2), protected
-    )
+    protected = re.sub(r"(\d)\.(\d)", lambda m: m.group(1) + _DOT + m.group(2), protected)
     # Protect single-letter initials ("J. Smith") but not unit suffixes ("54.6 V.").
     source = protected
 
-    def _protect(match: re.Match) -> str:
+    def _protect(match: re.Match[str]) -> str:
         before = match.start(1) - 1
         while before >= 0 and source[before] == " ":
             before -= 1

@@ -1,12 +1,15 @@
 # rag-eval-harness
 
-[![tests](https://img.shields.io/badge/tests-29%20passing-brightgreen)](tests)
+[![tests](https://img.shields.io/badge/tests-46%20passing-brightgreen)](tests)
+[![coverage](https://img.shields.io/badge/coverage-94%25-brightgreen)](tests)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![stdlib only](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen)](requirements.txt)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 A dependency-free harness that scores RAG answers for faithfulness and citation
 accuracy, then uses those scores to compare chunking strategies on the same corpus.
+
+**v1.0.0** · [CHANGELOG](CHANGELOG.md) · [contributing](CONTRIBUTING.md) · [security](SECURITY.md)
 
 ## The problem
 
@@ -120,29 +123,57 @@ about 1.5 seconds.
 retriever, the scorer, the tests and the report all run on the standard library. CI
 installs nothing but ruff.
 
-## Score your own pipeline's logs
+## How this scored a real pipeline
 
-`score` takes JSONL, one record per line:
+The point of the harness is that it scores logs you already have. One record is one
+question, the chunks the retriever returned, and the answer the model produced, with
+inline `[n]` markers where `[1]` is the first chunk:
 
 ```json
 {"id": "ext-01", "question": "...", "chunks": [{"chunk_id": "c1", "text": "..."}], "answer": "Sentence. [1] Another sentence. [2]"}
 ```
 
 ```bash
-python3 -m rag_eval score --input examples/external_answers.jsonl
-python3 -m rag_eval score --input your_logs.jsonl --out results/scored.jsonl --citation-mode all
+python3 -m rag_eval score --input your_logs.jsonl --out results/scored.jsonl
 ```
 
-`chunks` are 1-based: `[2]` refers to the second chunk. `citation_mode` can be set
-per record, or with `--citation-mode all` for pipelines that do not emit inline
-citations; in that mode every claim is attributed to every chunk, faithfulness
-becomes "supported by at least one retrieved chunk", and citation accuracy is
-reported as n/a.
+The repo ships `examples/external_answers.jsonl` with four records a real pipeline
+could produce: a correct answer, a hallucinated number, a correct claim attached to
+the wrong chunk, and an answer with no citation at all. This is the actual output:
 
-`examples/external_answers.jsonl` has four records: one correct, one hallucinated
-number, one wrong citation index, one missing citation. The harness scores them
-faithfulness 0.250, citation accuracy 0.333 (n=3 records with citations), citation
-coverage 0.750.
+```text
+$ python3 -m rag_eval score --input examples/external_answers.jsonl
+
+scored 4 records
+  mean faithfulness       0.250  (n=4)
+  mean citation_accuracy  0.333  (n=3)
+  mean citation_coverage  0.750  (n=4)
+  per-record scores: results/scored.jsonl
+```
+
+Four records, three numbers, and each one names a different failure:
+
+| Record | What it is | Faithfulness | Citation accuracy | Coverage |
+|---|---|---|---|---|
+| ext-01 | right claim, right chunk | 1.000 | 1.000 | 1.000 |
+| ext-02 | right chunk, wrong number | 0.000 | 0.000 | 1.000 |
+| ext-03 | right claim, wrong chunk | 0.000 | 0.000 | 1.000 |
+| ext-04 | right claim, no citation | 0.000 | n/a | 0.000 |
+
+`results/scored.jsonl` keeps the reason for every rejection, so a failure is
+actionable rather than a number:
+
+```text
+ext-02 | numbers not in cited chunk: 58.4
+```
+
+That is the whole loop: point it at your logs, read the reasons, fix the pipeline.
+Citation accuracy is n/a on ext-04 rather than zero, because there was no citation to
+judge; citation coverage is the metric that reports the gap.
+
+If your pipeline does not emit inline citations at all, `--citation-mode all`
+attributes every claim to every retrieved chunk: faithfulness becomes "supported by at
+least one retrieved chunk" and citation accuracy is reported as n/a.
 
 ## The optional LLM judge
 
@@ -175,34 +206,51 @@ cache all work. The Groq endpoint was never called.
 ## Repo layout
 
 ```
-rag_eval/           the harness
-  corpus.py         markdown -> documents -> stable sentence ids
-  chunking.py       fixed window / sentence window / section aware
-  retrieve.py       Okapi BM25, pure Python
-  generate.py       the extractive baseline under test
-  scoring.py        claim splitting, support rule, metrics
-  judge.py          heuristic judge + optional LLM judge
-  runner.py         one config end to end, plus bootstrap intervals
-  report.py         results.json -> results.md
-  cli.py            run / score / probes / gold-check / report
-data/corpus/        16 markdown documents, 275 sentences (AR-3 service manual)
-data/gold_set.json  35 hand-labelled questions
-data/probes.json    14 hand-written claim/chunk pairs with expected verdicts
-examples/           a 4-record JSONL showing the external scoring path
-tests/              29 unittest tests
-results/            results.json, results.md, per-question traces
-REPORT.md           the write-up: method, numbers, limits
+rag_eval/               the harness
+  corpus.py             markdown -> documents -> stable sentence ids
+  chunking.py           fixed window / sentence window / section aware
+  retrieve.py           Okapi BM25, pure Python
+  generate.py           the extractive baseline under test
+  scoring.py            claim splitting, support rule, metrics
+  judge.py              heuristic judge + optional LLM judge
+  runner.py             one config end to end, plus bootstrap intervals
+  report.py             results.json -> results.md
+  cli.py                run / score / probes / gold-check / report
+data/corpus/            16 markdown documents, 275 sentences (AR-3 service manual)
+data/gold_set.json      35 hand-labelled questions
+data/probes.json        14 hand-written claim/chunk pairs with expected verdicts
+examples/               a 4-record JSONL showing the external scoring path
+tests/                  46 unittest tests (package, CLI, judge stub, determinism)
+results/                results.json, results.md, per-question traces
+Dockerfile              one-command run, tests the suite at build time
+requirements-dev.txt    ruff, mypy, pytest, pytest-cov, pre-commit
+.pre-commit-config.yaml lint, format, types and whitespace hooks
+CHANGELOG.md            release notes, v1.0.0
+CONTRIBUTING.md         how to set up, what a good change looks like
+SECURITY.md             what this project touches and how to report a problem
+REPORT.md               the write-up: method, numbers, limits
 ```
 
-## Tests and lint
+## Development
 
 ```bash
-python3 -m unittest discover -s tests -q   # 29 tests
-pip install "ruff==0.6.9" && ruff check .  # lint
+pip install -r requirements-dev.txt
+python3 -m unittest discover -s tests -q      # 46 tests
+python3 -m pytest tests -q --cov=rag_eval     # 94% line coverage
+ruff check . && ruff format --check .          # lint and format
+python3 -m mypy                                # types, config in pyproject.toml
+pre-commit install && pre-commit run --all-files
 ```
 
-The suite needs nothing installed. Ruff is the only tool asked for, and only for
-linting, with the config in `pyproject.toml`.
+The harness itself needs nothing installed. `requirements-dev.txt` brings the tooling:
+ruff, mypy, pytest, pytest-cov and pre-commit.
+
+Coverage is line coverage over `rag_eval/`, measured with pytest-cov running the same
+unittest suite: 94% at v1.0.0. What is left uncovered is defensive branches (an
+unreadable file, malformed JSON, a judge server that returns 500) and `__main__.py`,
+which only exists to call the CLI. `tests/test_cli.py` drives every subcommand end to
+end and `tests/test_judge.py` exercises the LLM judge against a local stub server, so
+no test needs a provider key.
 
 ## Docker
 

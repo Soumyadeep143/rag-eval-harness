@@ -22,8 +22,9 @@ import os
 import urllib.error
 import urllib.request
 from pathlib import Path
+from typing import Any
 
-from .scoring import Support, assess_support
+from .scoring import Support, SupportFn, assess_support
 
 SYSTEM_PROMPT = (
     "You are a strict retrieval-augmented-generation evaluator. You are given one "
@@ -58,7 +59,7 @@ class LLMJudge:
         self.model = model
         self.timeout = timeout
         self.cache_path = Path(cache_path) if cache_path else None
-        self.cache: dict[str, dict] = {}
+        self.cache: dict[str, dict[str, Any]] = {}
         self.calls = 0
         self.cache_hits = 0
         if self.cache_path and self.cache_path.exists():
@@ -71,7 +72,7 @@ class LLMJudge:
         raw = f"{self.model}\n{claim}\n{chunk_text}".encode()
         return hashlib.sha256(raw).hexdigest()
 
-    def _ask(self, claim: str, chunk_text: str) -> dict:
+    def _ask(self, claim: str, chunk_text: str) -> dict[str, Any]:
         payload = {
             "model": self.model,
             "temperature": 0,
@@ -120,15 +121,18 @@ class LLMJudge:
             )
 
 
-def _parse_json(text: str) -> dict:
+def _parse_json(text: str) -> dict[str, Any]:
     start = text.find("{")
     end = text.rfind("}")
     if start == -1 or end == -1:
         raise ValueError(f"judge did not return JSON: {text[:120]!r}")
-    return json.loads(text[start : end + 1])
+    data = json.loads(text[start : end + 1])
+    if not isinstance(data, dict):
+        raise ValueError("judge returned JSON that is not an object")
+    return data
 
 
-def make_judge(kind: str = "auto", cache_path: Path | None = None):
+def make_judge(kind: str = "auto", cache_path: Path | None = None) -> tuple[SupportFn, str]:
     """Return (judge, note). Never raises on a missing key: it falls back."""
     if kind == "heuristic":
         return HeuristicJudge(), "judge=heuristic (deterministic, offline)"

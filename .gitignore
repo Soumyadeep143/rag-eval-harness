@@ -11,3 +11,5 @@ results/judge_cache.json
 results/scored.jsonl
 .env
 .ruff_cache/
+.coverage
+.mypy_cache/

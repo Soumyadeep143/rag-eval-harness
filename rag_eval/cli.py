@@ -121,7 +121,11 @@ def cmd_score(args: argparse.Namespace) -> int:
     print(note, file=sys.stderr)
 
     rows = []
-    totals = {"faithfulness": [], "citation_accuracy": [], "citation_coverage": []}
+    totals: dict[str, list[float]] = {
+        "faithfulness": [],
+        "citation_accuracy": [],
+        "citation_coverage": [],
+    }
     with path.open(encoding="utf-8") as fh:
         for line_no, line in enumerate(fh, start=1):
             line = line.strip()
@@ -263,4 +267,5 @@ def main(argv: list[str] | None = None) -> int:
     if not getattr(args, "command", None):
         # bare `python -m rag_eval` runs the whole thing end to end
         args = parser.parse_args(["run"])
-    return args.func(args)
+    result = args.func(args)
+    return int(result)

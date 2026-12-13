@@ -121,6 +121,6 @@ def write(results: dict, out_dir: Path) -> tuple[Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     js = out_dir / "results.json"
     md = out_dir / "results.md"
-    js.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    js.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
     md.write_text(render(results), encoding="utf-8")
     return js, md

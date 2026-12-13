@@ -1,0 +1,7 @@
+# Development and CI tooling. The harness itself needs none of this.
+-r requirements.txt
+mypy==2.4.1
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.6.9
+pre-commit==4.6.2

@@ -34,9 +34,7 @@ class BM25Index:
             for tok in counts:
                 df[tok] = df.get(tok, 0) + 1
         n = len(self.chunks)
-        self.idf = {
-            tok: math.log(1 + (n - freq + 0.5) / (freq + 0.5)) for tok, freq in df.items()
-        }
+        self.idf = {tok: math.log(1 + (n - freq + 0.5) / (freq + 0.5)) for tok, freq in df.items()}
         self._default_idf = math.log(1 + (n + 0.5) / 0.5) if n else 0.0
 
     def score(self, query: str) -> list[float]:

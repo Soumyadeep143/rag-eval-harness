@@ -5,12 +5,13 @@ from __future__ import annotations
 import json
 import random
 from pathlib import Path
+from typing import Any
 
 from .chunking import DESCRIPTIONS, chunk_corpus
 from .corpus import Document, Sentence, sentence_index
 from .generate import answer_from_hits
 from .retrieve import BM25Index
-from .scoring import DEFAULT_COVERAGE_THRESHOLD, SupportFn, score_record
+from .scoring import DEFAULT_COVERAGE_THRESHOLD, Support, SupportFn, score_record
 from .text import content_tokens
 
 METRICS = (
@@ -79,7 +80,7 @@ def run_config(
     chunks = chunk_corpus(docs, strategy)
     index = BM25Index(chunks)
 
-    def default_support(claim: str, chunk_text: str):
+    def default_support(claim: str, chunk_text: str) -> Support:
         from .scoring import assess_support
 
         return assess_support(claim, chunk_text, threshold)
@@ -161,10 +162,12 @@ def run_config(
     }
 
 
-def load_questions(path: Path) -> list[dict]:
+def load_questions(path: Path) -> list[dict[str, Any]]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict):
         data = data["questions"]
+    if not isinstance(data, list):
+        raise ValueError(f"{path}: expected a list of questions")
     return data
 
 
